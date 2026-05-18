@@ -1,0 +1,163 @@
+{
+  "app": { "backgroundColor": "#0D0D1A" },
+  "appBar": {
+    "title": "GridView Demo",
+    "centerTitle": false,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#E0E0FF",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#E0E0FF" }
+  },
+  "body": {
+    "type": "column",
+    "mainAxisAlignment": "start",
+    "crossAxisAlignment": "stretch",
+    "children": [
+      {
+        "type": "container",
+        "decoration": { "color": "#1A1A2E" },
+        "padding": { "horizontal": 20, "vertical": 14 },
+        "child": {
+          "type": "text",
+          "value": "Icon Library",
+          "style": { "fontSize": 22, "fontWeight": "w700", "color": "#FFFFFF" }
+        }
+      },
+      {
+        "type": "expanded",
+        "child": {
+          "type": "gridView",
+          "crossAxisCount": 4,
+          "mainAxisSpacing": 12,
+          "crossAxisSpacing": 12,
+          "childAspectRatio": 1.0,
+          "padding": { "all": 16 },
+          "children": [
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "home", "color": "#7C83FD", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "home", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "settings", "color": "#7C83FD", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "settings", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "notifications", "color": "#4ADE80", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "notifications", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "person", "color": "#4ADE80", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "person", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "search", "color": "#FB923C", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "search", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "wifi", "color": "#FB923C", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "wifi", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "bluetooth", "color": "#7C83FD", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "bluetooth", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "analytics", "color": "#4ADE80", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "analytics", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "camera", "color": "#FB923C", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "camera", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "folder", "color": "#7C83FD", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "folder", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "cloud", "color": "#4ADE80", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "cloud", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            },
+            {
+              "type": "container",
+              "decoration": { "color": "#1E1E38", "borderRadius": 12 },
+              "alignment": "center",
+              "child": { "type": "column", "mainAxisAlignment": "center", "crossAxisAlignment": "center", "mainAxisSize": "min", "children": [
+                { "type": "icon", "icon": "dashboard", "color": "#FB923C", "size": 28 },
+                { "type": "sizedBox", "height": 6 },
+                { "type": "text", "value": "dashboard", "style": { "fontSize": 10, "color": "#5555AA" } }
+              ]}
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

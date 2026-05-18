@@ -1,0 +1,43 @@
+{
+  "app": { "backgroundColor": "#050510" },
+  "appBar": {
+    "title": "Gradient AppBar",
+    "centerTitle": true,
+    "foregroundColor": "#FFFFFF",
+    "surfaceTintColor": "#00000000",
+    "backgroundColor": "#00000000",
+    "elevation": 0,
+    "toolbarHeight": 64,
+    "titleTextStyle": {
+      "fontSize": 22,
+      "fontWeight": "w700",
+      "color": "#FFFFFF",
+      "letterSpacing": 0.5
+    },
+    "leading": {
+      "type": "iconButton",
+      "icon": "arrow_back",
+      "color": "#FFFFFF"
+    },
+    "actions": [
+      {
+        "type": "iconButton",
+        "icon": "search",
+        "color": "#FFFFFF",
+        "tooltip": "Search"
+      },
+      {
+        "type": "iconButton",
+        "icon": "more_vert",
+        "color": "#FFFFFF"
+      }
+    ],
+    "flexibleSpace": {
+      "type": "gradient",
+      "gradientType": "linear",
+      "colors": ["#6C63FF", "#9B59B6", "#E91E8C"],
+      "begin": "topLeft",
+      "end": "bottomRight"
+    }
+  }
+}

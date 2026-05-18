@@ -1,0 +1,39 @@
+{
+  "app": {
+    "backgroundColor": "#0D0F1A"
+  },
+  "appBar": {
+    "title": "My Tasks News",
+    "centerTitle": false,
+    "backgroundColor": "#1C1F3A",
+    "foregroundColor": "#F0F0F0",
+    "elevation": 4,
+    "scrolledUnderElevation": 8,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "toolbarHeight": 60,
+    "automaticallyImplyLeading": false,
+    "primary": true,
+    "forceMaterialTransparency": false,
+    "titleTextStyle": {
+      "color": "#FFFFFF",
+      "fontSize": 22,
+      "fontWeight": "w700",
+      "letterSpacing": 0.3
+    },
+    "iconTheme": {
+      "color": "#A78BFA",
+      "size": 24
+    },
+    "actionsIconTheme": {
+      "color": "#A78BFA",
+      "size": 22
+    },
+    "shape": {
+      "type": "roundedRectangle",
+      "radius": 0,
+      "borderColor": "#2E3260",
+      "borderWidth": 1
+    }
+  }
+}

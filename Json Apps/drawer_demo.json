@@ -1,0 +1,114 @@
+{
+  "app": { "backgroundColor": "#0D0D1A" },
+  "appBar": {
+    "title": "Drawer Demo",
+    "centerTitle": false,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#E0E0FF",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#E0E0FF" },
+    "leading": { "type": "iconButton", "icon": "menu", "color": "#E0E0FF" }
+  },
+  "drawer": {
+    "backgroundColor": "#12122A",
+    "width": 280,
+    "header": {
+      "type": "userAccount",
+      "backgroundColor": "#1E1E50",
+      "accountName": "Jane Smith",
+      "accountEmail": "jane@example.com",
+      "nameStyle": { "fontSize": 16, "fontWeight": "w600", "color": "#FFFFFF" },
+      "emailStyle": { "fontSize": 12, "color": "#AAAACC" },
+      "avatar": {
+        "backgroundColor": "#7C83FD",
+        "initials": "JS",
+        "initialsStyle": { "fontSize": 22, "fontWeight": "w700", "color": "#FFFFFF" }
+      }
+    },
+    "items": [
+      {
+        "type": "tile",
+        "icon": "dashboard",
+        "title": "Dashboard",
+        "iconColor": "#7C83FD",
+        "selected": true,
+        "selectedColor": "#7C83FD",
+        "selectedTileColor": "#7C83FD22"
+      },
+      {
+        "type": "tile",
+        "icon": "analytics",
+        "title": "Analytics",
+        "iconColor": "#AAAACC"
+      },
+      {
+        "type": "tile",
+        "icon": "notifications",
+        "title": "Notifications",
+        "subtitle": "3 unread",
+        "iconColor": "#AAAACC",
+        "trailingIcon": "chevron_right",
+        "trailingIconColor": "#5555AA"
+      },
+      {
+        "type": "tile",
+        "icon": "people",
+        "title": "Connections",
+        "iconColor": "#AAAACC"
+      },
+      {
+        "type": "divider",
+        "color": "#2A2A4A",
+        "indent": 16,
+        "endIndent": 16
+      },
+      {
+        "type": "tile",
+        "icon": "settings",
+        "title": "Settings",
+        "iconColor": "#AAAACC"
+      },
+      {
+        "type": "tile",
+        "icon": "help",
+        "title": "Help & Feedback",
+        "iconColor": "#AAAACC"
+      },
+      {
+        "type": "divider",
+        "color": "#2A2A4A",
+        "indent": 16,
+        "endIndent": 16
+      },
+      {
+        "type": "tile",
+        "icon": "power_settings_new",
+        "title": "Sign Out",
+        "iconColor": "#FB923C",
+        "titleStyle": { "color": "#FB923C" }
+      }
+    ]
+  },
+  "body": {
+    "type": "column",
+    "mainAxisAlignment": "center",
+    "crossAxisAlignment": "center",
+    "children": [
+      {
+        "type": "icon",
+        "icon": "menu",
+        "color": "#2A2A4A",
+        "size": 64
+      },
+      { "type": "sizedBox", "height": 16 },
+      {
+        "type": "text",
+        "value": "Swipe right or tap ☰ to open the drawer",
+        "style": { "fontSize": 14, "color": "#5555AA" },
+        "textAlign": "center"
+      }
+    ]
+  }
+}

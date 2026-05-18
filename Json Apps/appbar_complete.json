@@ -1,0 +1,87 @@
+{
+  "app": { "backgroundColor": "#060610" },
+  "appBar": {
+    "title": "Complete Demo",
+    "centerTitle": false,
+    "foregroundColor": "#FFFFFF",
+    "surfaceTintColor": "#00000000",
+    "backgroundColor": "#00000000",
+    "elevation": 0,
+    "toolbarHeight": 64,
+    "leadingWidth": 56,
+    "titleSpacing": 0,
+    "titleTextStyle": {
+      "fontSize": 21,
+      "fontWeight": "w700",
+      "color": "#FFFFFF",
+      "letterSpacing": 0.3
+    },
+    "toolbarTextStyle": { "fontSize": 14, "color": "#CCCCFF" },
+    "iconTheme": { "color": "#FFFFFF", "size": 24 },
+    "actionsIconTheme": { "color": "#C4B5FD", "size": 22 },
+    "leading": {
+      "type": "iconButton",
+      "icon": "menu",
+      "color": "#FFFFFF",
+      "tooltip": "Menu"
+    },
+    "actions": [
+      {
+        "type": "iconButton",
+        "icon": "search",
+        "tooltip": "Search"
+      },
+      {
+        "type": "iconButton",
+        "icon": "notifications",
+        "tooltip": "Notifications",
+        "badge": "5"
+      },
+      {
+        "type": "divider"
+      },
+      {
+        "type": "textButton",
+        "label": "Sign In",
+        "color": "#A78BFA"
+      },
+      {
+        "type": "iconButton",
+        "icon": "more_vert",
+        "tooltip": "More"
+      }
+    ],
+    "actionsPadding": { "right": 8 },
+    "flexibleSpace": {
+      "type": "gradient",
+      "gradientType": "linear",
+      "colors": ["#1A1040", "#0D0D2B"],
+      "begin": "topLeft",
+      "end": "bottomRight"
+    },
+    "shape": {
+      "type": "roundedRectangle",
+      "radius": 0,
+      "borderColor": "#2A2060",
+      "borderWidth": 1
+    },
+    "bottom": {
+      "type": "tabBar",
+      "indicatorColor": "#A78BFA",
+      "indicatorWeight": 3,
+      "indicatorSize": "label",
+      "labelColor": "#A78BFA",
+      "unselectedLabelColor": "#44446A",
+      "dividerColor": "#1A1A3A",
+      "labelStyle": { "fontSize": 12, "fontWeight": "w600" },
+      "unselectedLabelStyle": { "fontSize": 12, "fontWeight": "w400" },
+      "tabs": [
+        { "label": "Feed",      "icon": "home" },
+        { "label": "Explore",   "icon": "explore" },
+        { "label": "Messages",  "icon": "chat_bubble" },
+        { "label": "Alerts",    "icon": "notifications_none" },
+        { "label": "Profile",   "icon": "account_circle" }
+      ]
+    }
+  }
+}

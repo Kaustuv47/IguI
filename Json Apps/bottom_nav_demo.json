@@ -1,0 +1,52 @@
+{
+  "app": { "backgroundColor": "#0D0D1A" },
+  "appBar": {
+    "title": "BottomNav Demo",
+    "centerTitle": false,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#E0E0FF",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#E0E0FF" }
+  },
+  "bottomNavigationBar": {
+    "currentIndex": 0,
+    "backgroundColor": "#12122A",
+    "selectedItemColor": "#7C83FD",
+    "unselectedItemColor": "#5555AA",
+    "type": "fixed",
+    "elevation": 8,
+    "showSelectedLabels": true,
+    "showUnselectedLabels": true,
+    "selectedFontSize": 12,
+    "unselectedFontSize": 11,
+    "iconSize": 24,
+    "items": [
+      { "icon": "dashboard",     "activeIcon": "dashboard",     "label": "Dashboard" },
+      { "icon": "analytics",     "activeIcon": "analytics",     "label": "Analytics" },
+      { "icon": "notifications", "activeIcon": "notifications_active", "label": "Alerts" },
+      { "icon": "person_outline","activeIcon": "person",         "label": "Profile" }
+    ]
+  },
+  "body": {
+    "type": "column",
+    "mainAxisAlignment": "center",
+    "crossAxisAlignment": "center",
+    "children": [
+      {
+        "type": "icon",
+        "icon": "dashboard",
+        "color": "#2A2A4A",
+        "size": 64
+      },
+      { "type": "sizedBox", "height": 16 },
+      {
+        "type": "text",
+        "value": "Tap the bottom tabs to switch",
+        "style": { "fontSize": 14, "color": "#5555AA" },
+        "textAlign": "center"
+      }
+    ]
+  }
+}

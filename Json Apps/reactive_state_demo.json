@@ -1,0 +1,277 @@
+{
+  "app": {
+    "backgroundColor": "#0A0A18",
+    "seedColor": "#7C83FD",
+    "brightness": "dark"
+  },
+
+  "state": {
+    "tcp_status":    "connecting…",
+    "tcp_color":     "#FB923C",
+    "udp_status":    "starting…",
+    "udp_color":     "#FB923C",
+    "cpu_load":      "—",
+    "mem_used":      "—",
+    "last_raw":      "no data yet",
+    "msg_count_raw": "0",
+    "dot_tcp":       "#888888",
+    "dot_udp":       "#888888"
+  },
+
+  "sockets": [
+    {
+      "id":   "sensor_tcp",
+      "type": "tcp",
+      "role": "client",
+      "host": "127.0.0.1",
+      "port": 9000,
+      "reconnect": true,
+      "reconnectDelay": 3,
+      "bind": {
+        "onMessage": {
+          "parse": "json",
+          "map": {
+            "cpu_load": "cpu",
+            "mem_used": "mem"
+          }
+        },
+        "onConnect":     { "tcp_status": "online",        "tcp_color": "#4ADE80", "dot_tcp": "#4ADE80" },
+        "onDisconnect":  { "tcp_status": "disconnected",  "tcp_color": "#888888", "dot_tcp": "#888888" },
+        "onReconnecting":{ "tcp_status": "reconnecting…", "tcp_color": "#FB923C", "dot_tcp": "#FB923C" },
+        "onError":       { "tcp_status": "error",         "tcp_color": "#FF4444", "dot_tcp": "#FF4444" }
+      }
+    },
+    {
+      "id":   "raw_udp",
+      "type": "udp",
+      "role": "receiver",
+      "port": 5000,
+      "bind": {
+        "onMessage": {
+          "write":  "last_raw",
+          "prefix": "← "
+        },
+        "onConnect": { "udp_status": "listening", "udp_color": "#4ADE80", "dot_udp": "#4ADE80" },
+        "onError":   { "udp_status": "error",      "udp_color": "#FF4444", "dot_udp": "#FF4444" }
+      }
+    }
+  ],
+
+  "appBar": {
+    "title": "Reactive Monitor",
+    "centerTitle": false,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#E0E0FF",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#E0E0FF" },
+    "actions": [
+      { "type": "iconButton", "icon": "refresh", "color": "#7C83FD" }
+    ]
+  },
+
+  "body": {
+    "type": "column",
+    "mainAxisAlignment": "start",
+    "crossAxisAlignment": "stretch",
+    "scrollable": true,
+    "padding": { "all": 20 },
+    "children": [
+
+      {
+        "type": "text",
+        "value": "Socket Status",
+        "style": { "fontSize": 13, "fontWeight": "w600", "color": "#5555AA", "letterSpacing": 0.8 }
+      },
+      { "type": "sizedBox", "height": 10 },
+
+      {
+        "type": "container",
+        "decoration": { "color": "#1A1A2E", "borderRadius": 12, "borderColor": "#2A2A4A", "borderWidth": 1 },
+        "padding": { "horizontal": 16, "vertical": 14 },
+        "child": {
+          "type": "row",
+          "mainAxisAlignment": "spaceBetween",
+          "crossAxisAlignment": "center",
+          "children": [
+            {
+              "type": "row",
+              "mainAxisSize": "min",
+              "crossAxisAlignment": "center",
+              "children": [
+                {
+                  "type": "container",
+                  "width": 10, "height": 10,
+                  "decoration": { "color": "{{dot_tcp}}", "shape": "circle" }
+                },
+                { "type": "sizedBox", "width": 10 },
+                { "type": "text", "value": "TCP  sensor_tcp", "style": { "fontSize": 14, "color": "#CCCCEE" } }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "{{tcp_status}}",
+              "style": { "fontSize": 13, "fontWeight": "w500", "color": "{{tcp_color}}" }
+            }
+          ]
+        }
+      },
+
+      { "type": "sizedBox", "height": 10 },
+
+      {
+        "type": "container",
+        "decoration": { "color": "#1A1A2E", "borderRadius": 12, "borderColor": "#2A2A4A", "borderWidth": 1 },
+        "padding": { "horizontal": 16, "vertical": 14 },
+        "child": {
+          "type": "row",
+          "mainAxisAlignment": "spaceBetween",
+          "crossAxisAlignment": "center",
+          "children": [
+            {
+              "type": "row",
+              "mainAxisSize": "min",
+              "crossAxisAlignment": "center",
+              "children": [
+                {
+                  "type": "container",
+                  "width": 10, "height": 10,
+                  "decoration": { "color": "{{dot_udp}}", "shape": "circle" }
+                },
+                { "type": "sizedBox", "width": 10 },
+                { "type": "text", "value": "UDP  raw_udp :5000", "style": { "fontSize": 14, "color": "#CCCCEE" } }
+              ]
+            },
+            {
+              "type": "text",
+              "value": "{{udp_status}}",
+              "style": { "fontSize": 13, "fontWeight": "w500", "color": "{{udp_color}}" }
+            }
+          ]
+        }
+      },
+
+      { "type": "sizedBox", "height": 24 },
+
+      {
+        "type": "text",
+        "value": "Sensor Readings",
+        "style": { "fontSize": 13, "fontWeight": "w600", "color": "#5555AA", "letterSpacing": 0.8 }
+      },
+      { "type": "sizedBox", "height": 10 },
+
+      {
+        "type": "row",
+        "mainAxisAlignment": "start",
+        "children": [
+          {
+            "type": "expanded",
+            "child": {
+              "type": "container",
+              "decoration": {
+                "color": "#1A1A2E",
+                "borderRadius": 12,
+                "borderColor": "#7C83FD33",
+                "borderWidth": 1
+              },
+              "padding": { "all": 16 },
+              "child": {
+                "type": "column",
+                "mainAxisSize": "min",
+                "crossAxisAlignment": "start",
+                "children": [
+                  {
+                    "type": "row",
+                    "mainAxisSize": "min",
+                    "children": [
+                      { "type": "icon", "icon": "devices", "color": "#7C83FD", "size": 14 },
+                      { "type": "sizedBox", "width": 6 },
+                      { "type": "text", "value": "CPU", "style": { "fontSize": 11, "color": "#5555AA" } }
+                    ]
+                  },
+                  { "type": "sizedBox", "height": 8 },
+                  {
+                    "type": "text",
+                    "value": "{{cpu_load}}",
+                    "style": { "fontSize": 30, "fontWeight": "w700", "color": "#7C83FD" }
+                  }
+                ]
+              }
+            }
+          },
+          { "type": "sizedBox", "width": 12 },
+          {
+            "type": "expanded",
+            "child": {
+              "type": "container",
+              "decoration": {
+                "color": "#1A1A2E",
+                "borderRadius": 12,
+                "borderColor": "#4ADE8033",
+                "borderWidth": 1
+              },
+              "padding": { "all": 16 },
+              "child": {
+                "type": "column",
+                "mainAxisSize": "min",
+                "crossAxisAlignment": "start",
+                "children": [
+                  {
+                    "type": "row",
+                    "mainAxisSize": "min",
+                    "children": [
+                      { "type": "icon", "icon": "memory", "color": "#4ADE80", "size": 14 },
+                      { "type": "sizedBox", "width": 6 },
+                      { "type": "text", "value": "MEM", "style": { "fontSize": 11, "color": "#5555AA" } }
+                    ]
+                  },
+                  { "type": "sizedBox", "height": 8 },
+                  {
+                    "type": "text",
+                    "value": "{{mem_used}}",
+                    "style": { "fontSize": 30, "fontWeight": "w700", "color": "#4ADE80" }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+
+      { "type": "sizedBox", "height": 24 },
+
+      {
+        "type": "text",
+        "value": "Last UDP Message",
+        "style": { "fontSize": 13, "fontWeight": "w600", "color": "#5555AA", "letterSpacing": 0.8 }
+      },
+      { "type": "sizedBox", "height": 10 },
+
+      {
+        "type": "container",
+        "decoration": {
+          "color": "#0D0D24",
+          "borderRadius": 12,
+          "borderColor": "#2A2A4A",
+          "borderWidth": 1
+        },
+        "padding": { "all": 16 },
+        "child": {
+          "type": "text",
+          "value": "{{last_raw}}",
+          "style": { "fontSize": 13, "color": "#7C83FD", "fontFamily": "monospace" },
+          "maxLines": 4,
+          "overflow": "ellipsis"
+        }
+      },
+
+      { "type": "sizedBox", "height": 12 },
+      {
+        "type": "text",
+        "value": "Send JSON to tcp_client → {\"cpu\":\"42%\",\"mem\":\"6.1 GB\"}\nSend anything to UDP :5000 → appears above",
+        "style": { "fontSize": 11, "color": "#3A3A6A" }
+      }
+    ]
+  }
+}

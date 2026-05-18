@@ -1,0 +1,48 @@
+{
+  "app": { "backgroundColor": "#0D0D1A" },
+  "appBar": {
+    "title": "FAB Demo",
+    "centerTitle": false,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#E0E0FF",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#E0E0FF" }
+  },
+  "floatingActionButton": {
+    "icon": "add",
+    "label": "New Entry",
+    "tooltip": "Create a new entry",
+    "backgroundColor": "#7C83FD",
+    "foregroundColor": "#FFFFFF",
+    "elevation": 4,
+    "variant": "extended",
+    "location": "endFloat"
+  },
+  "body": {
+    "type": "column",
+    "mainAxisAlignment": "center",
+    "crossAxisAlignment": "center",
+    "children": [
+      {
+        "type": "icon",
+        "icon": "add_circle",
+        "color": "#2A2A4A",
+        "size": 64
+      },
+      { "type": "sizedBox", "height": 16 },
+      {
+        "type": "text",
+        "value": "No entries yet",
+        "style": { "fontSize": 18, "fontWeight": "w600", "color": "#5555AA" }
+      },
+      { "type": "sizedBox", "height": 8 },
+      {
+        "type": "text",
+        "value": "Tap the button below to get started",
+        "style": { "fontSize": 13, "color": "#3A3A6A" }
+      }
+    ]
+  }
+}

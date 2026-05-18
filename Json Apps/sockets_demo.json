@@ -1,0 +1,79 @@
+{
+  "app": {
+    "backgroundColor": "#060610"
+  },
+  "appBar": {
+    "title": "Socket Demo",
+    "centerTitle": false,
+    "backgroundColor": "#0E0E2A",
+    "foregroundColor": "#FFFFFF",
+    "surfaceTintColor": "#00000000",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w700", "color": "#FFFFFF" },
+    "leading": { "type": "iconButton", "icon": "arrow_back", "color": "#FFFFFF" },
+    "actions": [
+      { "type": "iconButton", "icon": "wifi", "tooltip": "Connection status", "color": "#4ADE80" },
+      { "type": "iconButton", "icon": "more_vert", "color": "#FFFFFF" }
+    ]
+  },
+  "sockets": [
+    {
+      "id": "tcp_client",
+      "type": "tcp",
+      "role": "client",
+      "host": "127.0.0.1",
+      "port": 8080,
+      "autoStart": true,
+      "reconnect": true,
+      "reconnectDelay": 3
+    },
+    {
+      "id": "tcp_server",
+      "type": "tcp",
+      "role": "server",
+      "port": 9090,
+      "bindAddress": "0.0.0.0",
+      "autoStart": true
+    },
+    {
+      "id": "udp_tx",
+      "type": "udp",
+      "role": "transmitter",
+      "host": "127.0.0.1",
+      "port": 5000,
+      "ttl": 1,
+      "broadcast": false,
+      "autoStart": true
+    },
+    {
+      "id": "udp_rx",
+      "type": "udp",
+      "role": "receiver",
+      "port": 5000,
+      "bindAddress": "0.0.0.0",
+      "autoStart": true
+    },
+    {
+      "id": "mcast_tx",
+      "type": "udp",
+      "role": "multicastTransmitter",
+      "multicastGroup": "239.255.0.1",
+      "port": 5001,
+      "interface": "0.0.0.0",
+      "ttl": 1,
+      "multicastLoopback": true,
+      "autoStart": true
+    },
+    {
+      "id": "mcast_rx",
+      "type": "udp",
+      "role": "multicastReceiver",
+      "multicastGroup": "239.255.0.1",
+      "port": 5001,
+      "interface": "0.0.0.0",
+      "multicastLoopback": true,
+      "autoStart": true
+    }
+  ]
+}

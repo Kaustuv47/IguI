@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter pub *)",
+      "WebFetch(domain:api.flutter.dev)",
+      "Read(//Users/kaustuv/Pictures/**)",
+      "Read(//Users/kaustuv/Desktop/**)",
+      "Bash(head -635 /Users/kaustuv/Documents/Workspace/Idea/igui/lib/main.dart)",
+      "Bash(mv /tmp/main_clean.dart /Users/kaustuv/Documents/Workspace/Idea/igui/lib/main.dart)",
+      "Bash(flutter analyze *)",
+      "Bash(cp -r /Users/kaustuv/Documents/Workspace/Idea/igui/lib/parser /Users/kaustuv/Documents/Workspace/Idea/igui/lib/frontend/parser)",
+      "Bash(cp -r /Users/kaustuv/Documents/Workspace/Idea/igui/lib/features /Users/kaustuv/Documents/Workspace/Idea/igui/lib/frontend/features)",
+      "Bash(cp -r /Users/kaustuv/Documents/Workspace/Idea/igui/lib/renderer /Users/kaustuv/Documents/Workspace/Idea/igui/lib/frontend/renderer)",
+      "Bash(grep -v \"^$\\\\|flutter upgrade\\\\|new version\\\\|run\")",
+      "WebFetch(domain:api.dart.dev)",
+      "Bash(python3 *)"
+    ]
+  }
+}

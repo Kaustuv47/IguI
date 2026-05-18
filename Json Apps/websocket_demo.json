@@ -1,0 +1,155 @@
+{
+  "app": { "backgroundColor": "#0A0A18", "seedColor": "#7C83FD", "brightness": "dark" },
+
+  "state": {
+    "ws_status":   "connecting…",
+    "ws_color":    "#FB923C",
+    "ws_dot":      "#FB923C",
+    "last_msg":    "no messages yet",
+    "ticker":      "—",
+    "price":       "—",
+    "change":      "—"
+  },
+
+  "sockets": [
+    {
+      "id":   "ws_feed",
+      "type": "websocket",
+      "url":  "ws://localhost:8080/feed",
+      "reconnect":      true,
+      "reconnectDelay": 4,
+      "autoStart":      true,
+      "bind": {
+        "onMessage": {
+          "parse": "json",
+          "map": {
+            "ticker": "symbol",
+            "price":  "price",
+            "change": "change"
+          }
+        },
+        "onConnect":     { "ws_status": "connected",     "ws_color": "#4ADE80", "ws_dot": "#4ADE80" },
+        "onDisconnect":  { "ws_status": "disconnected",  "ws_color": "#888888", "ws_dot": "#888888" },
+        "onReconnecting":{ "ws_status": "reconnecting…", "ws_color": "#FB923C", "ws_dot": "#FB923C" },
+        "onError":       { "ws_status": "error",         "ws_color": "#FF4444", "ws_dot": "#FF4444" }
+      }
+    },
+    {
+      "id":   "ws_raw",
+      "type": "websocket",
+      "host": "localhost",
+      "port": 8081,
+      "path": "/raw",
+      "secure": false,
+      "reconnect": true,
+      "bind": {
+        "onMessage": { "write": "last_msg", "prefix": "← " }
+      }
+    }
+  ],
+
+  "appBar": {
+    "title": "WebSocket Monitor",
+    "centerTitle": false,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#E0E0FF",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#E0E0FF" }
+  },
+
+  "body": {
+    "type": "column",
+    "mainAxisAlignment": "start",
+    "crossAxisAlignment": "stretch",
+    "padding": { "all": 20 },
+    "children": [
+
+      {
+        "type": "container",
+        "decoration": { "color": "#1A1A2E", "borderRadius": 12, "borderColor": "#2A2A4A", "borderWidth": 1 },
+        "padding": { "horizontal": 16, "vertical": 14 },
+        "child": {
+          "type": "row",
+          "mainAxisAlignment": "spaceBetween",
+          "crossAxisAlignment": "center",
+          "children": [
+            {
+              "type": "row",
+              "mainAxisSize": "min",
+              "crossAxisAlignment": "center",
+              "children": [
+                { "type": "container", "width": 10, "height": 10, "decoration": { "color": "{{ws_dot}}", "shape": "circle" } },
+                { "type": "sizedBox", "width": 10 },
+                { "type": "text", "value": "ws_feed", "style": { "fontSize": 14, "color": "#CCCCEE" } }
+              ]
+            },
+            { "type": "text", "value": "{{ws_status}}", "style": { "fontSize": 13, "fontWeight": "w500", "color": "{{ws_color}}" } }
+          ]
+        }
+      },
+
+      { "type": "sizedBox", "height": 24 },
+
+      {
+        "type": "text",
+        "value": "Live Feed",
+        "style": { "fontSize": 13, "fontWeight": "w600", "color": "#5555AA", "letterSpacing": 0.8 }
+      },
+      { "type": "sizedBox", "height": 10 },
+
+      {
+        "type": "container",
+        "decoration": {
+          "color": "#1A1A2E",
+          "borderRadius": 14,
+          "borderColor": "#7C83FD33",
+          "borderWidth": 1
+        },
+        "padding": { "all": 20 },
+        "child": {
+          "type": "column",
+          "mainAxisSize": "min",
+          "crossAxisAlignment": "start",
+          "children": [
+            { "type": "text", "value": "{{ticker}}", "style": { "fontSize": 13, "color": "#5555AA", "letterSpacing": 1.2 } },
+            { "type": "sizedBox", "height": 6 },
+            { "type": "text", "value": "{{price}}", "style": { "fontSize": 40, "fontWeight": "w700", "color": "#FFFFFF" } },
+            { "type": "sizedBox", "height": 4 },
+            { "type": "text", "value": "{{change}}", "style": { "fontSize": 16, "fontWeight": "w500", "color": "#4ADE80" } }
+          ]
+        }
+      },
+
+      { "type": "sizedBox", "height": 24 },
+
+      {
+        "type": "text",
+        "value": "Raw Stream",
+        "style": { "fontSize": 13, "fontWeight": "w600", "color": "#5555AA", "letterSpacing": 0.8 }
+      },
+      { "type": "sizedBox", "height": 10 },
+
+      {
+        "type": "container",
+        "decoration": { "color": "#0D0D24", "borderRadius": 12, "borderColor": "#2A2A4A", "borderWidth": 1 },
+        "padding": { "all": 16 },
+        "child": {
+          "type": "text",
+          "value": "{{last_msg}}",
+          "style": { "fontSize": 13, "color": "#7C83FD", "fontFamily": "monospace" },
+          "maxLines": 3,
+          "overflow": "ellipsis"
+        }
+      },
+
+      { "type": "sizedBox", "height": 16 },
+      {
+        "type": "text",
+        "value": "ws_feed expects JSON: {\"symbol\":\"BTC\",\"price\":\"$42,000\",\"change\":\"+2.4%\"}\nws_raw echoes any text message",
+        "style": { "fontSize": 11, "color": "#3A3A6A" }
+      }
+    ]
+  }
+}

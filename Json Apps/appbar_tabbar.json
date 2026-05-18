@@ -1,0 +1,50 @@
+{
+  "app": { "backgroundColor": "#0A0A14" },
+  "appBar": {
+    "title": "Tab Navigation",
+    "backgroundColor": "#12122A",
+    "foregroundColor": "#FFFFFF",
+    "surfaceTintColor": "#00000000",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "centerTitle": false,
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w700", "color": "#FFFFFF" },
+    "leading": {
+      "type": "iconButton",
+      "icon": "menu",
+      "color": "#A78BFA"
+    },
+    "actions": [
+      {
+        "type": "iconButton",
+        "icon": "search",
+        "color": "#FFFFFF",
+        "tooltip": "Search"
+      },
+      {
+        "type": "iconButton",
+        "icon": "account_circle",
+        "color": "#A78BFA",
+        "tooltip": "Profile"
+      }
+    ],
+    "bottom": {
+      "type": "tabBar",
+      "indicatorColor": "#A78BFA",
+      "indicatorWeight": 3,
+      "indicatorSize": "label",
+      "labelColor": "#A78BFA",
+      "unselectedLabelColor": "#555577",
+      "dividerColor": "#1E1E3A",
+      "isScrollable": false,
+      "labelStyle": { "fontSize": 13, "fontWeight": "w600" },
+      "unselectedLabelStyle": { "fontSize": 13, "fontWeight": "w400" },
+      "tabs": [
+        { "label": "Home",     "icon": "home" },
+        { "label": "Explore",  "icon": "explore" },
+        { "label": "Alerts",   "icon": "notifications" },
+        { "label": "Profile",  "icon": "person" }
+      ]
+    }
+  }
+}

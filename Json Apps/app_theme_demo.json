@@ -1,0 +1,138 @@
+{
+  "app": {
+    "backgroundColor": "#0A0A18",
+    "seedColor": "#7C83FD",
+    "brightness": "dark",
+    "fontFamily": "monospace",
+    "useMaterial3": true,
+    "colorScheme": {
+      "primary":     "#7C83FD",
+      "onPrimary":   "#FFFFFF",
+      "secondary":   "#4ADE80",
+      "onSecondary": "#000000",
+      "surface":     "#1A1A2E",
+      "onSurface":   "#E0E0FF",
+      "error":       "#FB923C",
+      "onError":     "#000000",
+      "outline":     "#3A3A5A"
+    }
+  },
+  "appBar": {
+    "title": "App Theme Demo",
+    "centerTitle": false,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#E0E0FF",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#E0E0FF" },
+    "actions": [
+      { "type": "iconButton", "icon": "palette", "color": "#7C83FD" }
+    ]
+  },
+  "floatingActionButton": {
+    "icon": "add",
+    "backgroundColor": "#7C83FD",
+    "foregroundColor": "#FFFFFF",
+    "variant": "regular",
+    "location": "endFloat"
+  },
+  "body": {
+    "type": "column",
+    "mainAxisAlignment": "start",
+    "crossAxisAlignment": "stretch",
+    "scrollable": true,
+    "padding": { "all": 20 },
+    "children": [
+      {
+        "type": "text",
+        "value": "Theme Preview",
+        "style": { "fontSize": 26, "fontWeight": "w700", "color": "#FFFFFF" }
+      },
+      { "type": "sizedBox", "height": 6 },
+      {
+        "type": "text",
+        "value": "seedColor #7C83FD · dark · monospace",
+        "style": { "fontSize": 12, "color": "#5555AA" }
+      },
+      { "type": "sizedBox", "height": 24 },
+      {
+        "type": "container",
+        "decoration": {
+          "color": "#1A1A2E",
+          "borderRadius": 12,
+          "borderColor": "#7C83FD44",
+          "borderWidth": 1
+        },
+        "padding": { "all": 16 },
+        "child": {
+          "type": "column",
+          "mainAxisAlignment": "start",
+          "crossAxisAlignment": "start",
+          "mainAxisSize": "min",
+          "children": [
+            {
+              "type": "text",
+              "value": "Color Slots",
+              "style": { "fontSize": 13, "fontWeight": "w600", "color": "#8888AA", "letterSpacing": 0.8 }
+            },
+            { "type": "sizedBox", "height": 12 },
+            {
+              "type": "row",
+              "mainAxisAlignment": "start",
+              "children": [
+                { "type": "container", "width": 40, "height": 40, "decoration": { "color": "#7C83FD", "borderRadius": 8 } },
+                { "type": "sizedBox", "width": 8 },
+                { "type": "container", "width": 40, "height": 40, "decoration": { "color": "#4ADE80", "borderRadius": 8 } },
+                { "type": "sizedBox", "width": 8 },
+                { "type": "container", "width": 40, "height": 40, "decoration": { "color": "#1A1A2E", "borderRadius": 8, "borderColor": "#3A3A5A", "borderWidth": 1 } },
+                { "type": "sizedBox", "width": 8 },
+                { "type": "container", "width": 40, "height": 40, "decoration": { "color": "#FB923C", "borderRadius": 8 } }
+              ]
+            },
+            { "type": "sizedBox", "height": 8 },
+            {
+              "type": "row",
+              "mainAxisAlignment": "start",
+              "children": [
+                { "type": "sizedBox", "width": 4 },
+                { "type": "text", "value": "primary", "style": { "fontSize": 10, "color": "#7C83FD" } },
+                { "type": "sizedBox", "width": 20 },
+                { "type": "text", "value": "secondary", "style": { "fontSize": 10, "color": "#4ADE80" } },
+                { "type": "sizedBox", "width": 12 },
+                { "type": "text", "value": "surface", "style": { "fontSize": 10, "color": "#8888AA" } },
+                { "type": "sizedBox", "width": 18 },
+                { "type": "text", "value": "error", "style": { "fontSize": 10, "color": "#FB923C" } }
+              ]
+            }
+          ]
+        }
+      },
+      { "type": "sizedBox", "height": 16 },
+      {
+        "type": "container",
+        "decoration": { "color": "#1A1A2E", "borderRadius": 12 },
+        "padding": { "all": 16 },
+        "child": {
+          "type": "column",
+          "mainAxisAlignment": "start",
+          "crossAxisAlignment": "start",
+          "mainAxisSize": "min",
+          "children": [
+            { "type": "text", "value": "Typography Scale", "style": { "fontSize": 13, "fontWeight": "w600", "color": "#8888AA", "letterSpacing": 0.8 } },
+            { "type": "sizedBox", "height": 12 },
+            { "type": "text", "value": "Display — 36px bold", "style": { "fontSize": 36, "fontWeight": "w700", "color": "#FFFFFF" } },
+            { "type": "sizedBox", "height": 4 },
+            { "type": "text", "value": "Headline — 24px semibold", "style": { "fontSize": 24, "fontWeight": "w600", "color": "#FFFFFF" } },
+            { "type": "sizedBox", "height": 4 },
+            { "type": "text", "value": "Title — 18px medium", "style": { "fontSize": 18, "fontWeight": "w500", "color": "#E0E0FF" } },
+            { "type": "sizedBox", "height": 4 },
+            { "type": "text", "value": "Body — 14px regular. The quick brown fox jumps over the lazy dog.", "style": { "fontSize": 14, "color": "#AAAACC" } },
+            { "type": "sizedBox", "height": 4 },
+            { "type": "text", "value": "Caption — 11px · muted", "style": { "fontSize": 11, "color": "#5555AA" } }
+          ]
+        }
+      }
+    ]
+  }
+}

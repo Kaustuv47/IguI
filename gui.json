@@ -1,0 +1,45 @@
+{
+  "app": {
+    "backgroundColor": "#000000"
+  },
+  "appBar": {
+    "title": "My Application",
+    "centerTitle": true,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#FFFFFF",
+    "elevation": 0,
+    "scrolledUnderElevation": 4,
+    "shadowColor": "#000000",
+    "surfaceTintColor": null,
+    "toolbarHeight": 56,
+    "titleSpacing": null,
+    "toolbarOpacity": 1.0,
+    "bottomOpacity": 1.0,
+    "leadingWidth": null,
+    "automaticallyImplyLeading": true,
+    "primary": true,
+    "forceMaterialTransparency": false,
+    "titleTextStyle": {
+      "color": "#FFFFFF",
+      "fontSize": 20,
+      "fontWeight": "w600",
+      "letterSpacing": 0.5
+    },
+    "toolbarTextStyle": {
+      "color": "#CCCCCC",
+      "fontSize": 14
+    },
+    "iconTheme": {
+      "color": "#FFFFFF",
+      "size": 24
+    },
+    "actionsIconTheme": {
+      "color": "#AAAAFF",
+      "size": 22
+    },
+    "shape": {
+      "type": "roundedRectangle",
+      "radius": 0
+    }
+  }
+}

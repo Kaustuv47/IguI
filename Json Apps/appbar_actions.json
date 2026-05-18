@@ -1,0 +1,46 @@
+{
+  "app": { "backgroundColor": "#0A0A14" },
+  "appBar": {
+    "title": "Actions Demo",
+    "backgroundColor": "#12122A",
+    "foregroundColor": "#FFFFFF",
+    "surfaceTintColor": "#00000000",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "centerTitle": false,
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#FFFFFF" },
+    "leading": {
+      "type": "iconButton",
+      "icon": "arrow_back",
+      "color": "#A78BFA"
+    },
+    "actions": [
+      {
+        "type": "iconButton",
+        "icon": "search",
+        "tooltip": "Search",
+        "color": "#FFFFFF"
+      },
+      {
+        "type": "iconButton",
+        "icon": "notifications",
+        "tooltip": "Notifications",
+        "color": "#FFFFFF",
+        "badge": "3"
+      },
+      {
+        "type": "iconButton",
+        "icon": "account_circle",
+        "tooltip": "Profile",
+        "color": "#A78BFA"
+      },
+      {
+        "type": "iconButton",
+        "icon": "more_vert",
+        "tooltip": "More options",
+        "color": "#FFFFFF"
+      }
+    ],
+    "actionsPadding": { "horizontal": 4 }
+  }
+}

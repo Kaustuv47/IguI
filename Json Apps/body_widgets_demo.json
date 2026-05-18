@@ -1,0 +1,339 @@
+{
+  "app": {
+    "backgroundColor": "#0D0D1A"
+  },
+  "appBar": {
+    "title": "Body Widgets Demo",
+    "centerTitle": false,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#E0E0FF",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#E0E0FF" }
+  },
+  "body": {
+    "type": "column",
+    "mainAxisAlignment": "start",
+    "crossAxisAlignment": "stretch",
+    "scrollable": true,
+    "padding": { "all": 20 },
+    "children": [
+      {
+        "type": "text",
+        "value": "Dashboard",
+        "style": { "fontSize": 28, "fontWeight": "w700", "color": "#FFFFFF" }
+      },
+      {
+        "type": "sizedBox",
+        "height": 4
+      },
+      {
+        "type": "text",
+        "value": "Live system metrics and controls",
+        "style": { "fontSize": 14, "color": "#8888AA", "letterSpacing": 0.3 }
+      },
+      {
+        "type": "sizedBox",
+        "height": 24
+      },
+      {
+        "type": "row",
+        "mainAxisAlignment": "start",
+        "crossAxisAlignment": "start",
+        "children": [
+          {
+            "type": "expanded",
+            "child": {
+              "type": "container",
+              "decoration": {
+                "color": "#1E1E38",
+                "borderRadius": 12,
+                "boxShadow": [{ "color": "#00000066", "blurRadius": 12, "offset": [0, 4] }]
+              },
+              "padding": { "all": 16 },
+              "child": {
+                "type": "column",
+                "mainAxisAlignment": "start",
+                "crossAxisAlignment": "start",
+                "mainAxisSize": "min",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "CPU",
+                    "style": { "fontSize": 12, "color": "#8888AA", "fontWeight": "w500" }
+                  },
+                  {
+                    "type": "sizedBox",
+                    "height": 6
+                  },
+                  {
+                    "type": "text",
+                    "value": "42%",
+                    "style": { "fontSize": 32, "fontWeight": "w700", "color": "#7C83FD" }
+                  },
+                  {
+                    "type": "text",
+                    "value": "8 cores active",
+                    "style": { "fontSize": 11, "color": "#5555AA" }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "sizedBox",
+            "width": 12
+          },
+          {
+            "type": "expanded",
+            "child": {
+              "type": "container",
+              "decoration": {
+                "color": "#1E1E38",
+                "borderRadius": 12,
+                "boxShadow": [{ "color": "#00000066", "blurRadius": 12, "offset": [0, 4] }]
+              },
+              "padding": { "all": 16 },
+              "child": {
+                "type": "column",
+                "mainAxisAlignment": "start",
+                "crossAxisAlignment": "start",
+                "mainAxisSize": "min",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "MEMORY",
+                    "style": { "fontSize": 12, "color": "#8888AA", "fontWeight": "w500" }
+                  },
+                  {
+                    "type": "sizedBox",
+                    "height": 6
+                  },
+                  {
+                    "type": "text",
+                    "value": "6.1 GB",
+                    "style": { "fontSize": 32, "fontWeight": "w700", "color": "#4ADE80" }
+                  },
+                  {
+                    "type": "text",
+                    "value": "of 16 GB used",
+                    "style": { "fontSize": 11, "color": "#5555AA" }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "sizedBox",
+            "width": 12
+          },
+          {
+            "type": "expanded",
+            "child": {
+              "type": "container",
+              "decoration": {
+                "color": "#1E1E38",
+                "borderRadius": 12,
+                "boxShadow": [{ "color": "#00000066", "blurRadius": 12, "offset": [0, 4] }]
+              },
+              "padding": { "all": 16 },
+              "child": {
+                "type": "column",
+                "mainAxisAlignment": "start",
+                "crossAxisAlignment": "start",
+                "mainAxisSize": "min",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "NETWORK",
+                    "style": { "fontSize": 12, "color": "#8888AA", "fontWeight": "w500" }
+                  },
+                  {
+                    "type": "sizedBox",
+                    "height": 6
+                  },
+                  {
+                    "type": "text",
+                    "value": "↑ 1.2 MB",
+                    "style": { "fontSize": 24, "fontWeight": "w700", "color": "#FB923C" }
+                  },
+                  {
+                    "type": "text",
+                    "value": "↓ 3.8 MB/s",
+                    "style": { "fontSize": 13, "color": "#AAAACC" }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "sizedBox",
+        "height": 20
+      },
+      {
+        "type": "container",
+        "decoration": {
+          "gradient": {
+            "type": "linear",
+            "colors": ["#7C83FD22", "#4ADE8022"],
+            "begin": "centerLeft",
+            "end": "centerRight"
+          },
+          "borderRadius": 12,
+          "borderColor": "#7C83FD44",
+          "borderWidth": 1
+        },
+        "padding": { "horizontal": 20, "vertical": 16 },
+        "child": {
+          "type": "row",
+          "mainAxisAlignment": "spaceBetween",
+          "crossAxisAlignment": "center",
+          "children": [
+            {
+              "type": "column",
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "start",
+              "mainAxisSize": "min",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "TCP Server",
+                  "style": { "fontSize": 16, "fontWeight": "w600", "color": "#FFFFFF" }
+                },
+                {
+                  "type": "text",
+                  "value": "Listening on port 9090",
+                  "style": { "fontSize": 12, "color": "#8888AA" }
+                }
+              ]
+            },
+            {
+              "type": "container",
+              "decoration": {
+                "color": "#4ADE8022",
+                "borderRadius": 20,
+                "borderColor": "#4ADE8066",
+                "borderWidth": 1
+              },
+              "padding": { "horizontal": 12, "vertical": 4 },
+              "child": {
+                "type": "text",
+                "value": "ACTIVE",
+                "style": { "fontSize": 11, "fontWeight": "w700", "color": "#4ADE80", "letterSpacing": 1.0 }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "sizedBox",
+        "height": 12
+      },
+      {
+        "type": "container",
+        "decoration": {
+          "color": "#1E1E38",
+          "borderRadius": 12
+        },
+        "padding": { "horizontal": 20, "vertical": 16 },
+        "child": {
+          "type": "row",
+          "mainAxisAlignment": "spaceBetween",
+          "crossAxisAlignment": "center",
+          "children": [
+            {
+              "type": "column",
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "start",
+              "mainAxisSize": "min",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "UDP Multicast",
+                  "style": { "fontSize": 16, "fontWeight": "w600", "color": "#FFFFFF" }
+                },
+                {
+                  "type": "text",
+                  "value": "Group 239.255.0.1:5001",
+                  "style": { "fontSize": 12, "color": "#8888AA" }
+                }
+              ]
+            },
+            {
+              "type": "container",
+              "decoration": {
+                "color": "#FB923C22",
+                "borderRadius": 20,
+                "borderColor": "#FB923C66",
+                "borderWidth": 1
+              },
+              "padding": { "horizontal": 12, "vertical": 4 },
+              "child": {
+                "type": "text",
+                "value": "IDLE",
+                "style": { "fontSize": 11, "fontWeight": "w700", "color": "#FB923C", "letterSpacing": 1.0 }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "sizedBox",
+        "height": 24
+      },
+      {
+        "type": "text",
+        "value": "Recent Events",
+        "style": { "fontSize": 16, "fontWeight": "w600", "color": "#AAAACC" }
+      },
+      {
+        "type": "sizedBox",
+        "height": 12
+      },
+      {
+        "type": "container",
+        "decoration": {
+          "color": "#12122A",
+          "borderRadius": 12,
+          "borderColor": "#2A2A4A",
+          "borderWidth": 1
+        },
+        "padding": { "all": 16 },
+        "child": {
+          "type": "column",
+          "mainAxisAlignment": "start",
+          "crossAxisAlignment": "stretch",
+          "mainAxisSize": "min",
+          "children": [
+            {
+              "type": "text",
+              "value": "→  [09:14:02] TCP client connected from 192.168.1.42:51234",
+              "style": { "fontSize": 12, "color": "#4ADE80", "fontFamily": "monospace" }
+            },
+            { "type": "sizedBox", "height": 6 },
+            {
+              "type": "text",
+              "value": "→  [09:14:05] Received 48 bytes on udp_rx",
+              "style": { "fontSize": 12, "color": "#7C83FD", "fontFamily": "monospace" }
+            },
+            { "type": "sizedBox", "height": 6 },
+            {
+              "type": "text",
+              "value": "→  [09:14:09] Multicast packet sent to 239.255.0.1",
+              "style": { "fontSize": 12, "color": "#FB923C", "fontFamily": "monospace" }
+            },
+            { "type": "sizedBox", "height": 6 },
+            {
+              "type": "text",
+              "value": "→  [09:14:12] TCP client disconnected",
+              "style": { "fontSize": 12, "color": "#8888AA", "fontFamily": "monospace" }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

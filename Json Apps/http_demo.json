@@ -1,0 +1,142 @@
+{
+  "app": { "backgroundColor": "#0A0A18", "seedColor": "#7C83FD", "brightness": "dark" },
+
+  "state": {
+    "ip":         "—",
+    "city":       "—",
+    "country":    "—",
+    "org":        "—",
+    "fetch_status": "fetching…",
+    "fetch_color":  "#FB923C",
+    "joke_setup":   "loading joke…",
+    "joke_delivery":"",
+    "joke_status":  "fetching…"
+  },
+
+  "http": [
+    {
+      "id":       "ip_info",
+      "method":   "GET",
+      "url":      "https://ipapi.co/json/",
+      "autoStart": true,
+      "interval":  0,
+      "timeout":   8,
+      "bind": {
+        "onMessage": {
+          "parse": "json",
+          "map": {
+            "ip":      "ip",
+            "city":    "city",
+            "country": "country_name",
+            "org":     "org"
+          }
+        },
+        "onConnect": { "fetch_status": "fetching…", "fetch_color": "#FB923C" },
+        "onError":   { "fetch_status": "error",     "fetch_color": "#FF4444",
+                       "ip": "unavailable", "city": "—", "country": "—", "org": "—" }
+      }
+    },
+    {
+      "id":       "joke",
+      "method":   "GET",
+      "url":      "https://official-joke-api.appspot.com/random_joke",
+      "autoStart": true,
+      "interval":  30,
+      "timeout":   8,
+      "bind": {
+        "onMessage": {
+          "parse": "json",
+          "map": {
+            "joke_setup":    "setup",
+            "joke_delivery": "punchline"
+          }
+        },
+        "onConnect": { "joke_status": "fetching…" },
+        "onError":   { "joke_status": "error", "joke_setup": "Could not load joke", "joke_delivery": "" }
+      }
+    }
+  ],
+
+  "appBar": {
+    "title": "HTTP Demo",
+    "centerTitle": false,
+    "backgroundColor": "#1A1A2E",
+    "foregroundColor": "#E0E0FF",
+    "elevation": 2,
+    "shadowColor": "#000000",
+    "surfaceTintColor": "#00000000",
+    "titleTextStyle": { "fontSize": 20, "fontWeight": "w600", "color": "#E0E0FF" }
+  },
+
+  "body": {
+    "type": "column",
+    "mainAxisAlignment": "start",
+    "crossAxisAlignment": "stretch",
+    "scrollable": true,
+    "padding": { "all": 20 },
+    "children": [
+
+      {
+        "type": "text",
+        "value": "Your Network",
+        "style": { "fontSize": 13, "fontWeight": "w600", "color": "#5555AA", "letterSpacing": 0.8 }
+      },
+      { "type": "sizedBox", "height": 10 },
+      {
+        "type": "container",
+        "decoration": { "color": "#1A1A2E", "borderRadius": 14, "borderColor": "#7C83FD33", "borderWidth": 1 },
+        "padding": { "all": 20 },
+        "child": {
+          "type": "column",
+          "mainAxisSize": "min",
+          "crossAxisAlignment": "start",
+          "children": [
+            { "type": "text", "value": "{{ip}}", "style": { "fontSize": 28, "fontWeight": "w700", "color": "#7C83FD" } },
+            { "type": "sizedBox", "height": 8 },
+            { "type": "text", "value": "{{city}}, {{country}}", "style": { "fontSize": 15, "color": "#AAAACC" } },
+            { "type": "sizedBox", "height": 4 },
+            { "type": "text", "value": "{{org}}", "style": { "fontSize": 12, "color": "#5555AA" }, "maxLines": 1, "overflow": "ellipsis" },
+            { "type": "sizedBox", "height": 12 },
+            {
+              "type": "text",
+              "value": "{{fetch_status}}",
+              "style": { "fontSize": 11, "color": "{{fetch_color}}", "letterSpacing": 0.4 }
+            }
+          ]
+        }
+      },
+
+      { "type": "sizedBox", "height": 24 },
+
+      {
+        "type": "text",
+        "value": "Random Joke  (refreshes every 30s)",
+        "style": { "fontSize": 13, "fontWeight": "w600", "color": "#5555AA", "letterSpacing": 0.8 }
+      },
+      { "type": "sizedBox", "height": 10 },
+      {
+        "type": "container",
+        "decoration": { "color": "#1A1A2E", "borderRadius": 14, "borderColor": "#4ADE8033", "borderWidth": 1 },
+        "padding": { "all": 20 },
+        "child": {
+          "type": "column",
+          "mainAxisSize": "min",
+          "crossAxisAlignment": "start",
+          "children": [
+            { "type": "text", "value": "{{joke_setup}}", "style": { "fontSize": 15, "color": "#FFFFFF", "fontWeight": "w500" } },
+            { "type": "sizedBox", "height": 12 },
+            { "type": "text", "value": "{{joke_delivery}}", "style": { "fontSize": 14, "color": "#4ADE80" } }
+          ]
+        }
+      },
+
+      { "type": "sizedBox", "height": 16 },
+      {
+        "type": "text",
+        "value": "ip_info — one-shot on load\njoke — polls every 30 s",
+        "style": { "fontSize": 11, "color": "#3A3A6A" }
+      }
+
+    ]
+  }
+}
