@@ -246,6 +246,7 @@ Top-level JSON key: `"body"` — any widget can be the root. Widgets nest arbitr
 | `animatedSize` | `AnimatedSize` | `duration` (ms), `reverseDuration`, `curve`, `alignment`, `clipBehavior`, `child` |
 | `richText` | `RichText` + `TextSpan` | `spans` array, `style` (base), `textAlign`, `maxLines`, `overflow`, `softWrap`; each span: `text`, `style`, `action` (dispatched on tap via `TapGestureRecognizer`), `spans` (nested children) |
 | `selectionArea` | `SelectionArea` | `child` — wraps any widget tree to make all text within it natively selectable |
+| `markdown` | custom renderer | `value` (Markdown string), `color`, `fontSize`, `lineHeight`, `blockSpacing`, `itemSpacing`, `h1Size`–`h6Size`, `codeColor`, `codeBackground`, `linkColor`, `quoteBorderColor`, `quoteColor`, `linkStateKey`, `onLinkTap` (action); supports headings · bold · italic · bold+italic · inline code · fenced code blocks · blockquotes · bullet lists · ordered lists · strikethrough · links · horizontal rules |
 | `customPaint` | `CustomPaint` + `_JsonPainter` | `width`, `height`, `child`, `operations` array — ops: `save`·`restore`·`translate`·`rotate`·`scale`·`clipRect`·`clipRRect`·`line`·`rect`·`roundRect`·`circle`·`oval`·`arc`·`path`·`text`·`points`·`color` |
 | `filePicker` | `ElevatedButton` + osascript | `label`, `icon`, `variant`, `stateKey`, `value`, `allowedTypes`, `allowMultiple`, `selectFolder`, `showPath`, `pathStyle`, `buttonStyle`, `enabled`, `onSelected` (action) |
 | `colorPicker` | custom swatch grid | `value`, `stateKey`, `colors`, `size`, `spacing`, `shape` (`circle`·`square`), `showHexInput`, `selectedBorderColor`, `selectedBorderWidth`, `checkColor`, `showCheck`, `onChanged` (action) |
@@ -600,7 +601,6 @@ socketService.events.listen((e) { ... });                    // all events
 | Custom TabBar indicator (box · circle · dot) | AppBar | Low |
 | Badge on AppBar leading icon | AppBar | Low |
 | `endDrawer` support | Scaffold | Low |
-| Markdown renderer widget | Body widgets | Low |
 
 ---
 

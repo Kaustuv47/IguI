@@ -19,6 +19,7 @@ Widget buildWidget(dynamic v) {
     case 'text':          return _buildText(d);
     case 'richText':      return _JsonRichText(d);
     case 'selectionArea': return _buildSelectionArea(d);
+    case 'markdown':      return _JsonMarkdown(d);
     case 'container': return _buildContainer(d);
     case 'column':    return _buildColumn(d);
     case 'row':       return _buildRow(d);
@@ -150,6 +151,359 @@ class _JsonRichTextState extends State<_JsonRichText> {
 Widget _buildSelectionArea(Map<String, dynamic> d) {
   final child = d['child'] != null ? buildWidget(d['child']) : const SizedBox.shrink();
   return SelectionArea(child: child);
+}
+
+// ── Markdown ─────────────────────────────────────────────────────────────────
+
+enum _MdType { heading, paragraph, codeBlock, blockquote, bulletList, orderedList, hRule }
+
+class _MdBlock {
+  final _MdType        type;
+  final String         text;
+  final int            level;
+  final List<String>   items;
+  final String?        lang;
+  _MdBlock.heading(this.level, this.text)  : type = _MdType.heading,      items = const [], lang = null;
+  _MdBlock.paragraph(this.text)            : type = _MdType.paragraph,    level = 0, items = const [], lang = null;
+  _MdBlock.code(String code, this.lang)    : type = _MdType.codeBlock,    text = code,  level = 0, items = const [];
+  _MdBlock.quote(this.text)               : type = _MdType.blockquote,   level = 0, items = const [], lang = null;
+  _MdBlock.bullets(this.items)            : type = _MdType.bulletList,   text = '', level = 0, lang = null;
+  _MdBlock.ordered(this.items)            : type = _MdType.orderedList,  text = '', level = 0, lang = null;
+  _MdBlock.hRule()                        : type = _MdType.hRule,        text = '', level = 0, items = const [], lang = null;
+}
+
+class _JsonMarkdown extends StatefulWidget {
+  final Map<String, dynamic> d;
+  const _JsonMarkdown(this.d);
+  @override
+  State<_JsonMarkdown> createState() => _JsonMarkdownState();
+}
+
+class _JsonMarkdownState extends State<_JsonMarkdown> {
+  List<GestureRecognizer> _recognizers = [];
+  ActionCallback? _dispatch;
+  Color _linkColor        = const Color(0xFF4ADE80);
+  Color _codeColor        = const Color(0xFF7C83FD);
+  Color _codeBg           = const Color(0xFF12122A);
+  String? _linkStateKey;
+  Map<String, dynamic>? _onLinkTap;
+
+  @override
+  void dispose() {
+    for (final r in _recognizers) r.dispose();
+    super.dispose();
+  }
+
+  void _handleLink(String url) {
+    if (_linkStateKey != null) {
+      _dispatch?.call({'type': 'setState', 'set': {_linkStateKey!: url}});
+    }
+    if (_onLinkTap != null) _dispatch?.call(_onLinkTap!);
+  }
+
+  // ── Block parser ─────────────────────────────────────────────────────────
+
+  static final _reHeading  = RegExp(r'^(#{1,6})\s+(.+)$');
+  static final _reHRule    = RegExp(r'^(-{3,}|\*{3,}_{3,})$');
+  static final _reBullet   = RegExp(r'^\s*[-*+] ');
+  static final _reOrdered  = RegExp(r'^\s*\d+\. ');
+  static final _reQuote    = RegExp(r'^\s*>');
+
+  List<_MdBlock> _parse(String src) {
+    final lines  = src.split('\n');
+    final blocks = <_MdBlock>[];
+    int i = 0;
+
+    while (i < lines.length) {
+      final raw  = lines[i];
+      final line = raw.trim();
+
+      if (line.isEmpty) { i++; continue; }
+
+      // Heading
+      final hm = _reHeading.firstMatch(line);
+      if (hm != null) {
+        blocks.add(_MdBlock.heading(hm.group(1)!.length, hm.group(2)!));
+        i++; continue;
+      }
+
+      // Horizontal rule
+      if (_reHRule.hasMatch(line)) {
+        blocks.add(_MdBlock.hRule());
+        i++; continue;
+      }
+
+      // Fenced code block
+      if (raw.startsWith('```')) {
+        final lang = raw.substring(3).trim();
+        final code = <String>[];
+        i++;
+        while (i < lines.length && !lines[i].trimLeft().startsWith('```')) {
+          code.add(lines[i]); i++;
+        }
+        if (i < lines.length) i++;
+        blocks.add(_MdBlock.code(code.join('\n'), lang.isEmpty ? null : lang));
+        continue;
+      }
+
+      // Blockquote
+      if (_reQuote.hasMatch(line)) {
+        final qlines = <String>[];
+        while (i < lines.length && _reQuote.hasMatch(lines[i].trimLeft())) {
+          final l = lines[i].trimLeft();
+          qlines.add(l.startsWith('> ') ? l.substring(2) : l.substring(1));
+          i++;
+        }
+        blocks.add(_MdBlock.quote(qlines.join(' ')));
+        continue;
+      }
+
+      // Bullet list
+      if (_reBullet.hasMatch(line)) {
+        final items = <String>[];
+        while (i < lines.length && _reBullet.hasMatch(lines[i])) {
+          items.add(lines[i].replaceFirst(_reBullet, '')); i++;
+        }
+        blocks.add(_MdBlock.bullets(items));
+        continue;
+      }
+
+      // Ordered list
+      if (_reOrdered.hasMatch(line)) {
+        final items = <String>[];
+        while (i < lines.length && _reOrdered.hasMatch(lines[i])) {
+          items.add(lines[i].replaceFirst(_reOrdered, '')); i++;
+        }
+        blocks.add(_MdBlock.ordered(items));
+        continue;
+      }
+
+      // Paragraph — accumulate until blank or block-level marker
+      final para = <String>[];
+      while (i < lines.length) {
+        final l = lines[i]; final lt = l.trim();
+        if (lt.isEmpty) break;
+        if (_reHeading.hasMatch(lt) || _reHRule.hasMatch(lt)) break;
+        if (l.startsWith('```') || _reQuote.hasMatch(lt)) break;
+        if (_reBullet.hasMatch(lt) || _reOrdered.hasMatch(lt)) break;
+        para.add(l); i++;
+      }
+      if (para.isNotEmpty) blocks.add(_MdBlock.paragraph(para.join(' ')));
+    }
+
+    return blocks;
+  }
+
+  // ── Inline parser ─────────────────────────────────────────────────────────
+
+  static final _inlineRe = RegExp(
+    r'\*\*\*(.+?)\*\*\*'       // 1 bold+italic ***
+    r'|___(.+?)___'             // 2 bold+italic ___
+    r'|\*\*(.+?)\*\*'           // 3 bold **
+    r'|__(.+?)__'               // 4 bold __
+    r'|\*(.+?)\*'               // 5 italic *
+    r'|`(.+?)`'                 // 6 inline code
+    r'|~~(.+?)~~'               // 7 strikethrough
+    r'|\[([^\]]+)\]\(([^)]+)\)',// 8,9 link
+    dotAll: false,
+  );
+
+  List<InlineSpan> _inline(String text, TextStyle base) {
+    final spans = <InlineSpan>[];
+    int pos = 0;
+    for (final m in _inlineRe.allMatches(text)) {
+      if (m.start > pos) {
+        spans.add(TextSpan(text: text.substring(pos, m.start), style: base));
+      }
+      if (m.group(1) != null || m.group(2) != null) {
+        spans.add(TextSpan(
+          text: (m.group(1) ?? m.group(2))!,
+          style: base.copyWith(fontWeight: FontWeight.bold, fontStyle: FontStyle.italic),
+        ));
+      } else if (m.group(3) != null || m.group(4) != null) {
+        spans.add(TextSpan(
+          text: (m.group(3) ?? m.group(4))!,
+          style: base.copyWith(fontWeight: FontWeight.bold),
+        ));
+      } else if (m.group(5) != null) {
+        spans.add(TextSpan(text: m.group(5)!, style: base.copyWith(fontStyle: FontStyle.italic)));
+      } else if (m.group(6) != null) {
+        spans.add(TextSpan(
+          text: m.group(6)!,
+          style: base.copyWith(
+            fontFamily:      'monospace',
+            color:           _codeColor,
+            backgroundColor: _codeBg,
+            fontSize:        (base.fontSize ?? 14) * 0.88,
+          ),
+        ));
+      } else if (m.group(7) != null) {
+        spans.add(TextSpan(
+          text: m.group(7)!,
+          style: base.copyWith(decoration: TextDecoration.lineThrough),
+        ));
+      } else if (m.group(8) != null && m.group(9) != null) {
+        final url = m.group(9)!;
+        final rec = TapGestureRecognizer()..onTap = () => _handleLink(url);
+        _recognizers.add(rec);
+        spans.add(TextSpan(
+          text:       m.group(8)!,
+          style:      base.copyWith(color: _linkColor, decoration: TextDecoration.underline),
+          recognizer: rec,
+        ));
+      }
+      pos = m.end;
+    }
+    if (pos < text.length) {
+      spans.add(TextSpan(text: text.substring(pos), style: base));
+    }
+    return spans;
+  }
+
+  // ── Block renderers ───────────────────────────────────────────────────────
+
+  Widget _richLine(String text, TextStyle style) =>
+      RichText(text: TextSpan(children: _inline(text, style)), softWrap: true);
+
+  Widget _renderBlock(
+    _MdBlock b,
+    TextStyle base,
+    List<double> hSizes,
+    Color quoteColor,
+    Color quoteBorder,
+    double itemSpacing,
+  ) {
+    switch (b.type) {
+      case _MdType.heading:
+        final sz = hSizes[b.level.clamp(1, 6) - 1];
+        final wt = b.level <= 2 ? FontWeight.w700 : FontWeight.w600;
+        return _richLine(b.text, base.copyWith(fontSize: sz, fontWeight: wt, height: 1.3));
+
+      case _MdType.paragraph:
+        return _richLine(b.text, base);
+
+      case _MdType.hRule:
+        return Divider(color: quoteBorder, thickness: 1, height: 1);
+
+      case _MdType.codeBlock:
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: _codeBg, borderRadius: BorderRadius.circular(8)),
+          child: SelectionArea(
+            child: Text(
+              b.text,
+              style: TextStyle(fontFamily: 'monospace', color: _codeColor, fontSize: 13, height: 1.5),
+            ),
+          ),
+        );
+
+      case _MdType.blockquote:
+        final qStyle = base.copyWith(color: quoteColor, fontStyle: FontStyle.italic);
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                width: 3,
+                decoration: BoxDecoration(
+                  color: quoteBorder,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(child: _richLine(b.text, qStyle)),
+            ],
+          ),
+        );
+
+      case _MdType.bulletList:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (int n = 0; n < b.items.length; n++) ...[
+              if (n > 0) SizedBox(height: itemSpacing),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('• ', style: base),
+                  Expanded(child: _richLine(b.items[n], base)),
+                ],
+              ),
+            ],
+          ],
+        );
+
+      case _MdType.orderedList:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (int n = 0; n < b.items.length; n++) ...[
+              if (n > 0) SizedBox(height: itemSpacing),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${n + 1}. ', style: base.copyWith(fontWeight: FontWeight.w600)),
+                  Expanded(child: _richLine(b.items[n], base)),
+                ],
+              ),
+            ],
+          ],
+        );
+    }
+  }
+
+  // ── Build ─────────────────────────────────────────────────────────────────
+
+  @override
+  Widget build(BuildContext context) {
+    _dispatch = ActionDispatcher.of(context);
+    for (final r in _recognizers) r.dispose();
+    _recognizers = [];
+
+    final d = widget.d;
+    _linkColor    = parseColor(d['linkColor'])        ?? const Color(0xFF4ADE80);
+    _codeColor    = parseColor(d['codeColor'])        ?? const Color(0xFF7C83FD);
+    _codeBg       = parseColor(d['codeBackground'])   ?? const Color(0xFF12122A);
+    _linkStateKey = d['linkStateKey']  as String?;
+    _onLinkTap    = d['onLinkTap']     as Map<String, dynamic>?;
+
+    final baseColor    = parseColor(d['color'])       ?? const Color(0xFFCCCCEE);
+    final fontSize     = parseNum(d['fontSize'])      ?? 15.0;
+    final lineHeight   = parseNum(d['lineHeight'])    ?? 1.65;
+    final blockSpacing = parseNum(d['blockSpacing'])  ?? 10.0;
+    final itemSpacing  = parseNum(d['itemSpacing'])   ?? 4.0;
+    final quoteColor   = parseColor(d['quoteColor'])  ?? const Color(0xFF8888BB);
+    final quoteBorder  = parseColor(d['quoteBorderColor']) ?? const Color(0xFF4A4A6A);
+
+    final hSizes = [
+      parseNum(d['h1Size']) ?? fontSize * 2.0,
+      parseNum(d['h2Size']) ?? fontSize * 1.6,
+      parseNum(d['h3Size']) ?? fontSize * 1.3,
+      parseNum(d['h4Size']) ?? fontSize * 1.1,
+      parseNum(d['h5Size']) ?? fontSize,
+      parseNum(d['h6Size']) ?? fontSize * 0.9,
+    ];
+
+    final base = TextStyle(color: baseColor, fontSize: fontSize, height: lineHeight);
+
+    final src    = d['value']?.toString() ?? '';
+    final blocks = _parse(src);
+
+    final children = <Widget>[];
+    for (int i = 0; i < blocks.length; i++) {
+      if (i > 0) children.add(SizedBox(height: blockSpacing));
+      children.add(_renderBlock(blocks[i], base, hSizes, quoteColor, quoteBorder, itemSpacing));
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize:       MainAxisSize.min,
+      children:           children,
+    );
+  }
 }
 
 // ── Icon ─────────────────────────────────────────────────────────────────────
